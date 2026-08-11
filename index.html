@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="signupView" class="card">
+        <h2>Create Account</h2>
+        <form id="signupForm">
+            <div class="input-group">
+                <input type="text" id="signupUsername" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <input type="email" id="signupEmail" placeholder="Email" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="signupPassword" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn">Sign Up</button>
+            <span class="link-btn" onclick="showView('loginView')">Back to Login</span>
+        </form>
+    </div>
+    <div id="loginView" class="card hidden">
+        <h2>User Login</h2>
+        <form id="loginForm">
+            <div class="input-group">
+                <input type="text" id="loginUsername" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="loginPassword" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn">Login</button>
+            <span class="link-btn" onclick="showView('signupView')">Create New Account</span>
+        </form>
+    </div>
+    <div id="dashboardView" class="dashboard-container hidden">
+        <div class="dashboard-card">
+            <h3>Dashboard</h3>
+            <p style="font-size: 13px; margin-bottom: 15px;">Welcome <span id="welcomeUser">user</span>!</p>
+            <button class="btn" onclick="logout()">Logout</button>
+        </div>
+        <div class="dashboard-card">
+            <h3>EDC Calculator</h3>
+            <div class="input-group">
+                <input type="number" id="oldKw" placeholder="Old Kw">
+            </div>
+            <div class="input-group">
+                <input type="number" id="newKw" placeholder="New Kw">
+            </div>
+            <div class="result-text" id="edcPayment">payment here</div>
+            <button class="btn" style="margin-top: 10px;" onclick="calculateEDC()">Calculate</button>
+        </div>
+        <div class="dashboard-card">
+            <h3>Grade Calculator</h3>
+            <div class="input-group">
+                <input type="number" id="studentScore" placeholder="Enter Score (0-100)">
+            </div>
+            <button class="btn" onclick="calculateGrade()">Calculate Grade</button>
+            <div class="result-text" id="gradeResult"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
